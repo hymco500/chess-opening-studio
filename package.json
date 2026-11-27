@@ -1,0 +1,14 @@
+{
+  "name": "chess-opening-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "带虚线合法走法提示的中文国际象棋开局练习棋盘",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node verify.mjs"
+  }
+}
