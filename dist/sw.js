@@ -1,6 +1,6 @@
 /* Bump this version whenever the app shell changes. */
-const CACHE = 'chess-opening-studio-v2';
-const ASSETS = ['./', './index.html', './style.css', './app.js', './install.js', './openings.js', './vendor/chess.js', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'chess-opening-studio-v3';
+const ASSETS = ['./', './index.html', './style.css', './app.js', './install.js', './engine.js', './teaching.js', './vendor/stockfish/stockfish-17.1-lite-single-03e3232.js', './vendor/stockfish/stockfish-17.1-lite-single-03e3232.wasm', './vendor/stockfish/COPYING.txt', './openings.js', './vendor/chess.js', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 const absolute = path => new URL(path, self.registration.scope).href;
 const keys = ASSETS.map(absolute);
 self.addEventListener('install', event => {
@@ -12,6 +12,10 @@ self.addEventListener('install', event => {
       const type = response.headers.get('content-type') || '';
       const path = new URL(url).pathname;
       if ((path.endsWith('.js') && !/javascript/.test(type)) || (path.endsWith('.css') && !/text\/css/.test(type)) || (path.endsWith('.png') && !/image\/png/.test(type))) throw new Error('Unexpected app asset');
+      if (path.endsWith('.wasm')) {
+        const magic = new Uint8Array(await response.clone().arrayBuffer()).slice(0, 4);
+        if (magic.length !== 4 || magic[0] !== 0 || magic[1] !== 97 || magic[2] !== 115 || magic[3] !== 109) throw new Error('Invalid WASM asset');
+      }
       if (path.endsWith('/') || path.endsWith('.html')) {
         if (!(await response.clone().text()).includes('id="board"')) throw new Error('Not the chess app');
       }

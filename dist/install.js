@@ -53,7 +53,7 @@ async function prepareOffline() {
       const worker = registration.installing;
       worker?.addEventListener('statechange', () => { if (worker.state === 'installed') showUpdate(); });
     });
-    const ready = await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error('离线准备超时')), 25000))]);
+    const ready = await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error('离线准备超时')), 120000))]);
     offlineReady = await verifyOffline(ready.active);
     if (!offlineReady) throw new Error('缓存不完整');
     status();

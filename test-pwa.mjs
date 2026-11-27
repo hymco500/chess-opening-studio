@@ -33,7 +33,7 @@ function harness({fail=false, active=null}={}) {
       const relative=path.replace('/chess/','') || 'index.html';
       if(fail&&relative==='app.js')return new Response('missing',{status:404});
       const body=await readFile(new URL(relative,base));
-      return new Response(body,{headers:{'content-type':relative.endsWith('.js')?'text/javascript':relative.endsWith('.css')?'text/css':relative.endsWith('.png')?'image/png':relative.endsWith('.webmanifest')?'application/manifest+json':'text/html'}});
+      return new Response(body,{headers:{'content-type':relative.endsWith('.js')?'text/javascript':relative.endsWith('.css')?'text/css':relative.endsWith('.png')?'image/png':relative.endsWith('.wasm')?'application/wasm':relative.endsWith('.webmanifest')?'application/manifest+json':'text/html'}});
     }
   };
   vm.runInNewContext(source,context);
@@ -49,7 +49,7 @@ const cache=[...h.stores.entries()].find(([name])=>name.startsWith('chess-openin
 for(const url of cache.keys())await access(new URL(url.replace(scope,'')||'index.html',base));
 const calls=h.calls;h.setOffline(true);
 const page=await request(h,'?from=homescreen',{navigate:true});assert((await page.text()).includes('id="board"'));
-for(const path of ['app.js','install.js','openings.js','vendor/chess.js','style.css','icons/apple-touch-icon.png','manifest.webmanifest'])assert.equal((await request(h,path)).status,200);
+for(const path of ['app.js','install.js','openings.js','vendor/chess.js','style.css','icons/apple-touch-icon.png','manifest.webmanifest','engine.js','teaching.js','vendor/stockfish/stockfish-17.1-lite-single-03e3232.js','vendor/stockfish/stockfish-17.1-lite-single-03e3232.wasm'])assert.equal((await request(h,path)).status,200);
 assert.equal(h.calls,calls,'Offline assets must come from cache');
 assert.equal(await request(h,'https://another.example/app.js'),undefined);
 assert.equal(await request(h,'app.js',{method:'POST'}),undefined);

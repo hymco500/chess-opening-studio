@@ -4,3 +4,7 @@ node_modules/
 .env.*
 *.log
 .openai/
+
+# Recreated by scripts/install-engine.mjs with a pinned SHA-256.
+dist/vendor/stockfish/*.wasm
+dist/vendor/stockfish/*.tmp

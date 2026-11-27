@@ -1,8 +1,8 @@
 # 开局研习室 · Chess Opening Studio
 
-本仓库 `chess` 用于国际象棋练习题与开局训练。
+本仓库 `chess-opening-studio` 用于国际象棋练习题与开局训练。
 
-一个中文国际象棋开局练习项目，使用原生 HTML、CSS、JavaScript，规则由随项目附带的 chess.js 1.4.0 处理，无需安装第三方依赖。
+一个中文国际象棋开局与对弈教学项目，使用原生 HTML、CSS、JavaScript。规则由 chess.js 1.4.0 处理，分析由 Stockfish.js 17.1 Lite 提供，无需安装 npm 依赖。首次从 GitHub 源码启动需要联网下载引擎文件。
 
 在线体验：[开局研习室](https://opening-chess-lab-1127.subtlecoil256.chatgpt.site)。GitHub 源码和该站点分开管理，推送此仓库不会自动更新在线站点。
 
@@ -35,13 +35,31 @@ npm start
 
 ## 使用方法
 
-1. 选择一种开局，选择「跟练」「测验」或「自由探索」。
+1. 选择一种开局，选择「跟练」「测验」「自由探索」或「对弈教学」。
 2. 点击当前行棋方的棋子。虚线显示它在当前局面的合法目标格，红圈表示可吃子；马用折线表示跳跃。
 3. 点击目标格走子。虚线是合法候选，不是未来应手预测。
 4. 跟练模式可主动查看提示或演示；测验模式先作答再核对，错误着法不会推进。合法但不属于示例主线的走法，可切换自由探索研究。
 5. 支持悔棋、重置、翻转棋盘、复制 PGN；进度保存在当前浏览器的 localStorage 中。
 
-本项目由用户轮流操作双方，不包含电脑对手或棋力分析引擎。
+## 对弈教学
+
+可从当前开局局面切换到「对弈教学」，也可从初始位置开始。
+
+- 执白、执黑对电脑，或选择双方手动，逐步分析。
+- 落子前先写下对手威胁和自己的候选（可选）。首次「分步提示」仅显示局面观察，不揭晓引擎走法。
+- 落子后才比较你的选择与最多三条候选变化；评分统一为白方视角，正数偏白、负数偏黑，不是胜率。
+- 「电脑应手」需主动点击，给你留出阅读反馈的时间。入门、进阶、挑战采用 Stockfish 的不同 Skill Level，不标注未经校准的等级分。
+- 「揭晓当前候选」显示当前局面的推荐箭头及 SAN 变化；走后自动显示的候选则对应刚才落子前的局面。
+- 悔棋、重置和切换模式会取消旧计算，避免过期结果覆盖新局面。悔棋每次退一个半回合。
+
+计算由 Stockfish.js 17.1 Lite 单线程 WASM 在后台 Worker 执行，通常限时 0.6–0.9 秒，深度受设备影响。它比完整 Stockfish 弱，短时评分会波动；中文观察为规则生成的教学解释，未调用远程大模型，也不保证发现全部战术。用户棋谱与思考文字不上传。
+
+首次在线访问需准备约 7.3 MB 引擎文件，等待「离线已就绪」后再断网。建议使用现代 Safari（引擎上游列出 iOS 16+）。
+
+仓库不存放大型 WASM 二进制。`npm start` / `node server.mjs` 或 `npm test` / `node verify.mjs` 会在首次运行时从固定 npm 版本下载并校验 SHA-256；准备后可离线运行。手动准备可运行 `node scripts/install-engine.mjs`。完整下载 ZIP 和已发布站点包含引擎文件。
+
+部署 GitHub 源码时，先执行 `node scripts/install-engine.mjs` 再上传 `dist/`；否则基本棋盘仍能用，但引擎与完整离线准备会失败。
+
 
 ## 内置开局
 
@@ -59,7 +77,7 @@ npm test
 
 检查应用与本地服务器语法，并验证 8 条主线可合法走完、悔棋恢复初始局面、棋子合法走法、牵制限制、王车易位、吃过路兵和四种升变。
 
-另外验证 PWA 清单、PNG 图标尺寸、缓存安装、断网重开与资源读取、缓存失败处理、更新确认与缓存隔离。Service Worker 行为通过 Node.js 模拟环境检查；真实 Safari 安装、触摸操作和视觉布局仍需设备验收。
+另外验证 PWA 清单、PNG 图标尺寸、缓存安装、断网重开与资源读取、缓存失败处理、更新确认与缓存隔离。Service Worker 行为通过 Node.js 模拟环境检查；还会测试真实 Stockfish WASM 的 UCI 初始化及一步将死计算，并检查评分方向、将死分类、提示顺序与取消后过期结果隔离。另在无 Node 全局变量的 Worker 模拟环境中，执行未修改的浏览器引擎入口，验证 WASM 加载、异步消息及黑方将死计算。真实 iPhone/iPad 安装与触摸效果仍需设备验收。
 
 ## 目录结构
 
@@ -69,6 +87,8 @@ chess-opening-studio/
 │   ├── index.html        # 页面结构
 │   ├── style.css         # 响应式样式
 │   ├── app.js            # 棋盘、模式、提示与状态保存
+│   ├── engine.js         # 异步 Stockfish 消息与取消计算
+│   ├── teaching.js       # 教学流程、局面观察及走后反馈
 │   ├── openings.js       # 开局主线和讲解
 │   ├── vendor/chess.js   # chess.js 1.4.0，保留原始许可证
 │   ├── install.js        # 安装指引与离线状态
@@ -79,6 +99,9 @@ chess-opening-studio/
 ├── test.mjs              # 规则与开局验证
 ├── verify.mjs            # 统一验证入口
 ├── test-pwa.mjs          # 安装与离线缓存验证
+├── test-teaching.mjs     # 教学状态、评分及真实引擎检查
+├── test-worker.mjs       # 浏览器 Worker 入口与 WASM 加载
+├── scripts/install-engine.mjs # 固定版本引擎准备与校验
 ├── package.json
 └── THIRD_PARTY_NOTICES.md
 ```
@@ -95,4 +118,4 @@ chess-opening-studio/
 
 ## 数据与许可
 
-不收集或上传棋局。复制 PGN 需要浏览器允许剪贴板访问。源码目前未授予开源许可；第三方 chess.js 按其 BSD-2-Clause 许可证使用，详见 `THIRD_PARTY_NOTICES.md` 和库文件内的完整许可。
+不收集或上传棋局。复制 PGN 需要浏览器允许剪贴板访问。chess.js 按 BSD-2-Clause 许可证使用；独立 Stockfish.js 引擎按 GPLv3 使用并保留完整许可。引擎未经修改，通过 UCI 消息与应用通信，相关源码、构建信息和版本见 `THIRD_PARTY_NOTICES.md` 与 `dist/vendor/stockfish/SOURCE.md`。

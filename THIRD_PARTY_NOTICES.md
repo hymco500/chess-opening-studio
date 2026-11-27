@@ -8,3 +8,14 @@
 - 本项目文件：`dist/vendor/chess.js`
 
 完整版权与许可声明保留在上述库文件内；再分发时应继续保留。该库在浏览器本地执行，无运行时 CDN 依赖。
+
+## Stockfish.js 17.1.0（Lite single-thread）
+
+- 原始项目：https://github.com/nmrugg/stockfish.js
+- 许可：GPLv3，完整文本在 `dist/vendor/stockfish/COPYING.txt`。
+- 文件：`stockfish-17.1-lite-single-03e3232.js` 与同名 `.wasm`，均未修改。
+- 对应源码与构建脚本：https://github.com/nmrugg/stockfish.js/tree/f9512ef9aff391026813a56855dd086cb72a2d58
+- 源码下载：https://github.com/nmrugg/stockfish.js/archive/f9512ef9aff391026813a56855dd086cb72a2d58.tar.gz
+- 更多来源、构建说明和校验值见 `dist/vendor/stockfish/SOURCE.md`。
+
+引擎在独立 Worker 中运行，经 UCI 消息与棋盘通信。重新分发时保留许可及对应源码访问说明。
