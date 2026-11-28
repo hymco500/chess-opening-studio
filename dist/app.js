@@ -28,7 +28,8 @@ function checkingTargets(){
  return targets;
 }
 function render(){
- if(document.body.dataset.mode!==mode){document.body.dataset.mode=mode;$('#practiceSettings').open=mode!=='teach';}
+ if(document.body.dataset.mode!==mode){document.body.dataset.mode=mode;$('#practiceSettings').open=mode!=='teach'&&!globalThis.matchMedia?.('(max-width:850px)').matches;}
+ $('#mobileReview').href=mode==='teach'?'#tutorPanel':'#practiceFeedback';$('#mobileReview').textContent=mode==='teach'?'查看分析':'查看提示';
  $('#opening').value=opening.id;$('#showPaths').checked=showPaths;
  $('#intro').textContent=opening.intro;$('#turn').textContent=status();
  document.querySelectorAll('.tabs [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
@@ -45,7 +46,7 @@ function render(){
  $('#hint').textContent=mode==='teach'?'分步提示（先看要点）':mode==='free'?'查看当前布局要点':'给我提示';
  $('#history').innerHTML=hist.length?hist.map((m,i)=>`${i%2===0?`<span class="move-no">${Math.floor(i/2)+1}.</span>`:''}<span>${m.san}</span>`).join(''):'<span class="empty">走出第一步，棋谱会出现在这里。</span>';
  $('#history').scrollTop=$('#history').scrollHeight;
- $('#selectionNote').textContent=selected?`${selected} 的${names[game.get(selected).type]}：${game.moves({square:selected,verbose:true}).length} 个合法着法。点击目标格走子。`:'点击当前行棋方的棋子，查看合法走向；再点击目标格走子。';tutor.render();save();
+ $('#selectionNote').textContent=selected?`${selected} ${(game.get(selected).color==='w'?'白':'黑')+names[game.get(selected).type]}：${game.moves({square:selected,verbose:true}).length} 个合法着法。点击目标格走子。`:'点击当前行棋方的棋子，查看合法走向；再点击目标格走子。';tutor.render();save();
 }
 function drawPaths(){let markup='<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16553e"/></marker><marker id="hintArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#be7920"/></marker></defs>';
  if(selected&&showPaths){const [x,y]=point(selected),seen=new Set();for(const m of game.moves({square:selected,verbose:true})){if(seen.has(m.to))continue;seen.add(m.to);const [a,b]=point(m.to);let d=`M${x},${y} L${a},${b}`;if(m.piece==='n')d=`M${x},${y} L${x},${b} L${a},${b}`;markup+=`<path d="${d}" fill="none" stroke="#16553e" stroke-width="3.5" stroke-dasharray="9 8" opacity=".7" marker-end="url(#arrow)"/><circle cx="${a}" cy="${b}" r="${m.captured?37:12}" fill="${m.captured?'none':'#16553e'}" fill-opacity=".28" stroke="${m.captured?'#b6553c':'#16553e'}" stroke-width="${m.captured?5:2}"/>`;}}
@@ -69,3 +70,5 @@ $('#promotionChoices').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}"
 $('#promotionChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v={...pending,promotion:b.dataset.p};$('#promotion').close();pending=null;attempt(v);});$('#cancelPromotion').onclick=()=>{$('#promotion').close();pending=null;};
 if(mode==='teach')tutor.setActive(true);
 feedback(game.history().length?'已恢复上次棋局。继续观察局面，走出下一步。':'欢迎来到开局研习室。先选择棋子，虚线会显示它在当前局面的合法走向。');render();
+
+$('#mobileSettings').onclick=()=>{$('#practiceSettings').open=true;};

@@ -1,5 +1,5 @@
 /* Bump this version whenever the app shell changes. */
-const CACHE = 'chess-opening-studio-v15';
+const CACHE = 'chess-opening-studio-v16';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './pieces.svg', './install.js', './engine.js', './teaching.js', './vendor/stockfish/stockfish-17.1-lite-single-03e3232.js', './vendor/stockfish/stockfish-17.1-lite-single-03e3232.wasm', './vendor/stockfish/COPYING.txt', './openings.js', './vendor/chess.js', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 const absolute = path => new URL(path, self.registration.scope).href;
 const keys = ASSETS.map(absolute);

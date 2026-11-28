@@ -107,3 +107,55 @@ body[data-mode="teach"] .feedback-panel .track{display:none}
  body[data-mode]:not([data-mode="teach"]) .practice-settings:not([open]){flex:0 0 auto}
  body[data-mode]:not([data-mode="teach"]) .practice-settings>summary{position:sticky;top:-12px;background:#fff;z-index:1;padding:4px 0}
 }
+
+/* Phone layout: reachable board, feedback and settings with safe-area navigation. */
+.mobile-nav{display:none}
+#boardArea,#practiceFeedback,#tutorPanel,#practiceSettings{scroll-margin-top:12px}
+@media(max-width:850px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ header{min-height:56px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:6px}
+ .brand{font-size:17px;letter-spacing:0}.brand span{font-size:24px}
+ header button{min-height:44px}.install-button{font-size:14px;margin-left:auto}
+ header #flip{font-size:14px}
+ .app-status{padding:0 12px;font-size:12px;margin:6px auto 0;min-height:24px}
+ main{padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));margin:14px auto 0;gap:16px}
+ .eyebrow{font-size:11px;letter-spacing:1.5px}
+ h1{font-size:clamp(22px,5.6vw,30px);letter-spacing:-.5px}
+ .title-row{margin:6px 0 12px;gap:6px}.pill{font-size:13px;padding:4px 9px}
+ .board-shell{border-width:6px;border-radius:10px;box-shadow:0 8px 20px #19382b18}
+ .coord{font-size:10px;padding:1px 2px}
+ .legend{gap:6px 12px;font-size:12px;margin:10px 0}
+ .legend span{gap:5px}.line{width:17px}
+ .board-controls{grid-template-columns:max-content max-content minmax(0,1fr);gap:6px}
+ .board-controls button{padding:8px 12px;min-height:44px;font-size:15px}
+ .board-controls label{grid-column:auto;justify-self:end;font-size:13px;white-space:nowrap}
+ #selectionNote{font-size:13px;line-height:1.5;margin:8px 0 0;min-height:2.8em}
+ aside{display:flex;flex-direction:column;gap:12px}
+ aside>.panel{margin:0;padding:16px;min-width:0}
+ aside>.tabs{order:0;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tabs button{font-size:15px;min-height:44px}
+ .feedback-panel{order:1}.tutor-panel{order:2}.practice-settings{order:3}
+ .mode-info{margin:0 0 10px;font-size:14px}.progress{margin-top:10px}
+ .coach{padding:12px;margin-bottom:12px}.coach p{font-size:15px}
+ select,input,textarea,#tutorThought,.tutor-selects select{font-size:16px}
+ select{min-height:44px}.primary,.secondary{min-height:44px}
+ .tutor-selects{grid-template-columns:1fr;gap:10px}
+ .tutor-actions{grid-template-columns:1fr 1fr}
+ .tutor-actions button{font-size:14px;min-height:44px;padding:8px}
+ .tutor-panel li,.tutor-panel p{overflow-wrap:anywhere}
+ .tutor-analysis{overflow:visible}.thought-details summary{min-height:44px;align-content:center}
+ .practice-settings>summary{min-height:44px;align-content:center}
+ .mobile-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#f2f5f3;border-top:1px solid #cbdccc;box-shadow:0 -4px 16px #19382b12}
+ .mobile-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #cbdccc;border-radius:10px;background:white;color:#244b36;text-decoration:none;font-size:14px;font-weight:650;touch-action:manipulation}
+ .mobile-nav a:nth-child(2){background:#244b36;color:white;border-color:#244b36}
+ dialog{max-height:calc(100dvh - 32px);overflow:auto}
+}
+@media(max-width:375px){
+ header .brand{flex:1 1 auto;padding-top:0;font-size:15px}.brand span{display:none}
+ .install-button{padding:6px 8px}header #flip{padding:6px 4px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:600px){
+ main{max-width:none;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:18px}
+ .board-stage{display:grid;place-items:center}.board-shell{width:min(100%,65dvh)}
+ h1{font-size:22px}.board-section .eyebrow{display:none}
+}
