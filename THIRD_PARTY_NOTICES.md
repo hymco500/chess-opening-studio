@@ -1,5 +1,7 @@
 # 第三方组件
 
+本项目原创代码采用 GPL-3.0-only，完整条款见 [LICENSE](LICENSE)。以下组件及图形保留各自的原始版权和许可声明。
+
 ## 棋子 SVG 图形
 
 - 文件：`dist/pieces.svg`

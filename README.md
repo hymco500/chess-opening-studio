@@ -118,6 +118,12 @@ chess-opening-studio/
 
 ## 数据与许可
 
+Copyright (C) 2026 hymco500.
+
+本项目原创代码采用 **GNU General Public License v3.0 only（GPL-3.0-only）**，完整条款见 [LICENSE](LICENSE)。允许按许可证条款使用、修改和分发；分发受 GPL 覆盖的程序或修改版本时，应遵守其源码提供与保留声明等要求。本软件不提供担保，具体以许可证全文为准。
+
+第三方代码及图形保留各自的版权和许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)；本项目的许可声明不替代第三方组件的原许可。
+
 不收集或上传棋局。复制 PGN 需要浏览器允许剪贴板访问。chess.js 按 BSD-2-Clause 许可证使用；独立 Stockfish.js 引擎按 GPLv3 使用并保留完整许可。引擎未经修改，通过 UCI 消息与应用通信，相关源码、构建信息和版本见 `THIRD_PARTY_NOTICES.md` 与 `dist/vendor/stockfish/SOURCE.md`。
 
 ## 手机端使用更新
