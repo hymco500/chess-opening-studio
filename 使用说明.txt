@@ -1,0 +1,39 @@
+开局研习室 · 手机适配版
+打包日期：2026-11-28
+
+一、iPhone / iPad 使用
+用 Safari 打开：https://opening-chess-lab-1127.subtlecoil256.chatgpt.site/
+点击分享 → 添加到主屏幕 → 添加。
+从主屏幕图标打开后，保持联网，等待“离线已就绪”，再尝试断网练习。
+本 ZIP 供下载备份、电脑运行或自行托管，不是 iOS 安装包。
+iPhone 解压后不能直接双击 index.html 运行完整应用。
+当前设备间棋局不会自动同步。
+
+二、Mac / Windows / Linux 电脑运行
+1. 安装 Node.js 的 LTS 版本（项目要求20或更新版本）：https://nodejs.org/en/download/
+2. 解压本文件包。
+3. 用 VS Code 打开解压后的 chess-opening-studio 文件夹。
+4. 选择“终端 → 新建终端”，执行：npm start
+5. 浏览器打开：http://127.0.0.1:3000/
+6. 保持终端运行，停止时按 Control + C。
+从 GitHub 获取源码后，首次运行会自动下载并校验棋力引擎；需联网，无需安装 npm 依赖。已准备引擎的完整包可离线运行。
+若3000端口被占用，Mac终端可执行：PORT=3001 npm start
+随后打开：http://127.0.0.1:3001/
+
+三、注意事项
+不要直接双击 dist/index.html，应通过本地服务器或 HTTPS 托管使用。
+127.0.0.1 指当前设备，不能在手机上用此地址访问你的电脑。
+修改本地文件不会自动更新线上网址。
+版本保留手机底部快捷导航、SVG棋子、名称提示、可将军高亮和四种练习模式。
+双方被将军时王所在格变红；棋盘上方可开关音效，选择自动保存。
+跟练提示与演示按钮位于棋盘下方；电脑应手位于重新开始旁。
+棋力分析在本机运行，短时评分会随设备和搜索深度变化。
+
+四、源码与许可证
+GitHub：https://github.com/hymco500/chess-opening-studio
+第三方许可详见 THIRD_PARTY_NOTICES.md、dist/vendor/stockfish/COPYING.txt 及 SOURCE.md。
+
+五、项目许可证
+Copyright (C) 2026 hymco500.
+本项目原创代码采用 GNU GPL v3.0 only（GPL-3.0-only），完整条款见 LICENSE。
+第三方组件及图形保留各自原始许可，详见 THIRD_PARTY_NOTICES.md。

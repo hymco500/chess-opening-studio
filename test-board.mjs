@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {Chess} from './dist/vendor/chess.js';
 import {openings} from './dist/openings.js';
 import {Tutor,fromUci} from './dist/teaching.js';
+import {MoveAudio} from './dist/audio.js';
 
 // Run the actual board renderer and event handlers without starting an engine.
 const nodes=new Map();
@@ -12,7 +13,7 @@ const document={body:{dataset:{}},createElement:node,querySelector(s){if(!nodes.
 globalThis.document=document;
 globalThis.localStorage={getItem:()=>null,setItem(){}};
 const context=vm.createContext({Chess,openings,document,
- localStorage:globalThis.localStorage,Tutor,fromUci});
+ localStorage:globalThis.localStorage,Tutor,fromUci,MoveAudio});
 const run=code=>vm.runInContext(code,context);
 run(readFileSync(new URL('./dist/app.js',import.meta.url),'utf8').replace(/^import .*;$/gm,''));
 const game=run('game');
@@ -111,3 +112,47 @@ for(const mode of ['learn','quiz','free']){
  assert.equal(nodes.get('#undo').disabled,true);
 }
 console.log('通过：跟练、测验、自由探索的模式切换、提示、主线核对、演示、走棋、悔棋、重开及设置折叠保持。');
+
+// Both colors must show the actual checked king, independent of mode or hints.
+const checkedSquares=()=>[...nodes.get('#board').innerHTML.matchAll(/<button class="[^"]*\bking-in-check\b[^"]*" data-square="([a-h][1-8])"/g)].map(m=>m[1]);
+for(const [fen,square,escape,side] of [
+ ['k6r/8/8/8/8/8/8/7K w - - 0 1','h1','g1','白'],
+ ['7k/8/8/8/8/8/8/K6R b - - 0 1','h8','g8','黑']
+]){
+ for(const mode of ['learn','quiz','free','teach']){
+  game.load(fen);run(`mode='${mode}'; selected=null; showPaths=false; render()`);
+  assert.deepEqual(checkedSquares(),[square]);
+  assert(nodes.get('#board').innerHTML.includes(`aria-label="${square} ${side}王 被将军"`));
+  assert.equal(nodes.get('#turn').textContent,`${side}方被将军 · 请应将`);
+  assert.equal(nodes.get('#turn').className,'pill in-check');
+  select(square);assert.deepEqual(checkedSquares(),[square]);
+  nodes.get('#flip').onclick();assert.deepEqual(checkedSquares(),[square]);
+  game.move({from:square,to:escape});run('selected=null; render()');
+  assert.deepEqual(checkedSquares(),[]);assert.equal(nodes.get('#turn').className,'pill');
+  nodes.get('#undo').onclick();assert.deepEqual(checkedSquares(),[square]);
+  nodes.get('#reset').onclick();assert.deepEqual(checkedSquares(),[]);
+ }
+}
+game.reset();for(const move of ['f3','e5','g4','Qh4#'])game.move(move);
+run('render()');assert.deepEqual(checkedSquares(),['e1']);
+assert.equal(nodes.get('#turn').textContent,'白方被将死，棋局结束');
+console.log('通过：双方被将军红色王格与文字提示、四种模式、关闭虚线、选中、翻转、应将清除、悔棋恢复、重开清除及将死提示。');
+
+// Verify actual committed moves trigger once; rendering and rejected moves stay quiet.
+context.playedSounds=[];run('sound.play=move=>playedSounds.push(move.san)');
+for(const mode of ['learn','quiz','free']){
+ game.reset();run(`mode='${mode}'; selected=null; render()`);context.playedSounds.length=0;
+ if(mode==='learn')nodes.get('#next').onclick();
+ else{if(mode==='quiz'){select('d2');select('d4');assert.equal(context.playedSounds.length,0);}select('e2');select('e4');}
+ assert.deepEqual(context.playedSounds,['e4']);
+ run('render(); render()');nodes.get('#undo').onclick();nodes.get('#reset').onclick();
+ assert.deepEqual(context.playedSounds,['e4']);
+}
+game.reset();run("mode='teach'; selected=null; tutor.side='w'; tutor.setActive(true); render()");
+context.playedSounds.length=0;select('e2');select('e4');await settled();
+assert.deepEqual(context.playedSounds,['e4']);
+game.reset();run("selected=null; tutor.side='b'; tutor.setActive(true); render()");
+context.playedSounds.length=0;nodes.get('#tutorReply').onclick();await settled();
+assert.deepEqual(context.playedSounds,['e4'],'Computer response triggers audio once');
+run('render(); render()');assert.deepEqual(context.playedSounds,['e4']);
+console.log('通过：跟练演示、测验、自由走棋、教学走棋与电脑应手各触发一次音效，错误走法、重绘、悔棋及重开不播放。');
