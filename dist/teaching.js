@@ -45,20 +45,21 @@ export class Tutor {
  isHumanTurn(){return this.side==='both'||this.getGame().turn()===this.side;}
  invalidate(){this.version++;this.engine.cancel();this.busy=false;this.current=null;this.review=null;this.hintMove=null;this.hintStep=0;this.$('#tutorThought').value='';this.$('#tutorFacts').replaceChildren();this.$('#tutorResult').replaceChildren();this.$('#tutorCandidates').replaceChildren();}
  setActive(value){this.invalidate();this.active=value;if(value)this.engine.start().catch(e=>{if(this.active)this.error(e);});}
- render(){this.$('#tutorControls').hidden=!this.active;this.$('#tutorPanel').hidden=!this.active;if(!this.active)return;
+ render(){this.$('#tutorControls').hidden=!this.active;this.$('#tutorSettings').hidden=!this.active;this.$('#tutorPanel').hidden=!this.active;if(!this.active)return;
  const game=this.getGame();this.$('#tutorReply').hidden=this.side==='both';this.$('#tutorReply').disabled=this.busy||this.isHumanTurn()||game.isGameOver();this.$('#tutorReveal').disabled=this.busy;this.$('#tutorThreats').disabled=this.busy;
  this.$('#tutorPhase').textContent=this.busy?'正在本机计算…':game.isGameOver()?'本局已结束':this.isHumanTurn()?'先思考，再落子':'先看走后反馈，再点「电脑应手」';
  this.$('#tutorThought').disabled=this.busy||!this.isHumanTurn()||game.isGameOver();
  }
- list(id,texts){const ul=this.$(id);ul.replaceChildren(...texts.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));}
- showFacts(){this.list('#tutorFacts',positionFacts(this.getGame()));this.say('先查看局面要点，再写下你认为的威胁与候选着法。这里尚未揭晓引擎推荐。');}
+ list(id,texts){const ul=this.$(id);ul.replaceChildren(...texts.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));if(id==='#tutorResult'||id==='#tutorCandidates')this.$('.tutor-analysis').scrollTop=0;}
+ focusAnalysis(id){this.$('.tutor-analysis').scrollTop=Math.max(0,this.$(id).offsetTop-36);}
+ showFacts(){this.list('#tutorFacts',positionFacts(this.getGame()));this.focusAnalysis('#tutorFacts');this.say('先查看局面要点，再写下你认为的威胁与候选着法。这里尚未揭晓引擎推荐。');}
  error(e){if(e.name==='AbortError')return;this.say(e.message+'。可切换「双方手动」继续练习，已有棋谱不会丢失。');this.$('#engineStatus').textContent='引擎暂不可用 · 可重试';}
  snapshot(){return {fen:this.getGame().fen(),moves:this.getGame().history({verbose:true}).map(m=>m.lan),turn:this.getGame().turn()};}
  async analyse(snapshot){if(this.current?.fen===snapshot.fen)return this.current.result;const result=await this.engine.analyse({moves:snapshot.moves});this.current={fen:snapshot.fen,result};return result;}
  candidates(snapshot,result){const rows=result.lines.slice(0,3).map(line=>{const san=pvSan(snapshot.fen,line.pv);return `${san[0]||'—'} · ${scoreText(line.score,snapshot.turn)} · 深度 ${line.depth}\n变化：${san.join(' ')}\n${line.pv[0]?explainMove(snapshot.fen,line.pv[0]):''}`;});this.list('#tutorCandidates',rows.length?rows:['本次搜索未返回候选变化，请稍后重试。']);}
  async hint(){if(this.hintStep++===0){this.showFacts();return;}await this.reveal();}
  async reveal(){if(!this.active||this.busy)return;const version=this.version,s=this.snapshot();this.busy=true;this.onChange();
- try{if(this.getGame().isGameOver()){this.showFacts();return;}const result=await this.analyse(s);if(version!==this.version)return;this.candidates(s,result);this.hintMove=result.lines[0]?.pv[0]||null;this.say('已揭晓当前局面的候选着法。先比较它们的目的，再决定自己的选择。');}
+ try{if(this.getGame().isGameOver()){this.showFacts();return;}const result=await this.analyse(s);if(version!==this.version)return;this.candidates(s,result);this.focusAnalysis('#tutorCandidates');this.hintMove=result.lines[0]?.pv[0]||null;this.say('已揭晓当前局面的候选着法。先比较它们的目的，再决定自己的选择。');}
  catch(e){if(version===this.version)this.error(e);}finally{if(version===this.version){this.busy=false;this.onChange();}}}
  async play(input){if(!this.active||this.busy||!this.isHumanTurn())return;const game=this.getGame(),before=this.snapshot(),probe=new Chess(before.fen);let move;try{move=probe.move(input);}catch{return;}
  const thought=this.$('#tutorThought').value.trim(),version=++this.version;this.engine.cancel();this.hintMove=null;this.current=null;this.review=null;this.hintStep=0;this.busy=true;

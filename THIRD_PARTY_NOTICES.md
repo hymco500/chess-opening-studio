@@ -1,5 +1,13 @@
 # 第三方组件
 
+## 棋子 SVG 图形
+
+- 文件：`dist/pieces.svg`
+- 除马头外，其余棋子图形为本项目原创绘制。
+- 白马与黑马采用 Font Awesome Free 6.7.2 的 `horse-head` 图标（Fonticons, Inc.），按本项目配色、描边和棋子底座进行了改编。
+- 来源：https://github.com/FortAwesome/Font-Awesome/blob/6.x/svgs/solid/horse-head.svg
+- 许可：CC BY 4.0，https://creativecommons.org/licenses/by/4.0/
+
 ## chess.js 1.4.0
 
 - 项目：https://github.com/jhlywa/chess.js

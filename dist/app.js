@@ -2,8 +2,8 @@ import {Chess} from './vendor/chess.js';
 import {openings} from './openings.js';
 import {Tutor,fromUci} from './teaching.js';
 const $=s=>document.querySelector(s), game=new Chess(), files='abcdefgh';
-const symbols={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
 const names={k:'王',q:'后',r:'车',b:'象',n:'马',p:'兵'};
+const pieceSvg=(color,type,extraClass='')=>{const side=color==='w'?'white':'black';return `<svg class="piece ${side}${extraClass?` ${extraClass}`:''}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="./pieces.svg#${side}-${type}"></use></svg>`;};
 let opening=openings[0],mode='learn',selected=null,flipped=false,showPaths=true,hinted=false,pending=null;
 const tutor=new Tutor({getGame:()=>game,onChange:()=>render(),say:feedback});
 $('#opening').innerHTML=openings.map(o=>`<option value="${o.id}">${o.name} · ${o.tag.split(' · ')[0]}</option>`).join('');
@@ -15,13 +15,27 @@ function point(s){let x=files.indexOf(s[0]),y=8-Number(s[1]);if(flipped){x=7-x;y
 function moveText(san){return opening.notes[san]||(san==='O-O'?'短易位，改善王的安全，让车参与战斗。':san==='O-O-O'?'长易位，把王移到后翼并启用车。':san.includes('x')?'通过吃子改变局面；留意交换后的中心结构。':san.startsWith('N')||san.startsWith('B')?'发展轻子，增加棋子的活动范围与中心影响。':'结合中心控制与棋子发展，准备下一阶段的布局。');}
 function feedback(t){$('#feedback').textContent=t;}
 function status(){if(game.isCheckmate())return '将死，棋局结束';if(game.isStalemate())return '逼和，棋局结束';if(game.isDraw())return '和棋，棋局结束';return `${game.turn()==='w'?'白':'黑'}方行棋${game.isCheck()?' · 被将军':''}`;}
+function checkingTargets(){
+ const targets=new Set();
+ if(!selected||game.get(selected)?.color!==game.turn()||game.isGameOver())return targets;
+ // Probe only a temporary position so the real game's history stays intact.
+ const probe=new Chess(game.fen());
+ for(const move of probe.moves({square:selected,verbose:true})){
+  probe.move({from:move.from,to:move.to,...(move.promotion?{promotion:move.promotion}:{})});
+  if(probe.isCheck())targets.add(move.to);
+  probe.undo();
+ }
+ return targets;
+}
 function render(){
+ if(document.body.dataset.mode!==mode){document.body.dataset.mode=mode;$('#practiceSettings').open=mode!=='teach';}
  $('#opening').value=opening.id;$('#showPaths').checked=showPaths;
  $('#intro').textContent=opening.intro;$('#turn').textContent=status();
- document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+ document.querySelectorAll('.tabs [data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
  $('#modeInfo').textContent=mode==='teach'?'从当前局面开始人机或双方手动教学。先想威胁与候选，走后再看分析。':mode==='learn'?'双方轮流跟练一条典型主线。可先思考，再点提示或演示。':mode==='quiz'?'先自己走，提交后核对这条主线。需要时再主动查看提示。':'双方由你操作。自由尝试合法走法，观察不同布局。';
  const hist=game.history({verbose:true}),last=hist.at(-1),rows=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1],cols=flipped?[...files].reverse():[...files];
- $('#board').innerHTML=rows.map((rank,ri)=>cols.map((file,ci)=>{const sq=file+rank,p=game.get(sq),dark=(files.indexOf(file)+rank)%2===1;return `<button class="square ${dark?'dark':'light'} ${selected===sq?'selected':''} ${last&&(last.from===sq||last.to===sq)?'last':''}" data-square="${sq}" aria-label="${sq}${p?' '+(p.color==='w'?'白':'黑')+names[p.type]:' 空格'}" aria-pressed="${selected===sq}">${ci===0?`<span class="coord rank">${rank}</span>`:''}${ri===7?`<span class="coord file">${file}</span>`:''}${p?`<span class="piece ${p.color==='w'?'white':'black'}">${symbols[p.color][p.type]}</span>`:''}</button>`;}).join('')).join('');
+ const checks=checkingTargets();
+ $('#board').innerHTML=rows.map((rank,ri)=>cols.map((file,ci)=>{const sq=file+rank,p=game.get(sq),name=p?(p.color==='w'?'白':'黑')+names[p.type]:'',dark=(files.indexOf(file)+rank)%2===1;return `<button class="square ${dark?'dark':'light'} ${selected===sq?'selected':''} ${last&&(last.from===sq||last.to===sq)?'last':''} ${checks.has(sq)?'checking-target':''}" data-square="${sq}"${name?` title="${name}"`:''} aria-label="${sq} ${name||'空格'}${checks.has(sq)?' 可将军':''}" aria-pressed="${selected===sq}">${ci===0?`<span class="coord rank">${rank}</span>`:''}${ri===7?`<span class="coord file">${file}</span>`:''}${p?pieceSvg(p.color,p.type):''}</button>`;}).join('')).join('');
  $('#board').querySelectorAll('[data-square]').forEach(b=>b.onclick=()=>clickSquare(b.dataset.square));
  drawPaths();
  $('#progressText').textContent=mode==='teach'?'教学对局':mode==='free'?'自由探索':onLine()&&hist.length===opening.moves.length?'主线已完成':'主线进度';
@@ -49,9 +63,9 @@ $('#undo').onclick=()=>{tutor.invalidate();game.undo();selected=null;hinted=fals
 $('#reset').onclick=()=>{tutor.invalidate();game.reset();selected=null;hinted=false;feedback('新一轮练习开始。先判断中心与出子方向，再走第一步。');render();};
 $('#flip').onclick=()=>{flipped=!flipped;render();};$('#showPaths').onchange=e=>{showPaths=e.target.checked;render();};
 $('#opening').onchange=e=>{tutor.invalidate();opening=openings.find(o=>o.id===e.target.value);game.reset();selected=null;hinted=false;feedback('已切换开局，从初始局面开始。请先尝试第一步。');render();};
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;tutor.setActive(mode==='teach');if(!['free','teach'].includes(mode)&&!onLine())game.reset();selected=null;hinted=false;feedback(mode==='teach'?'对弈教学已开启。先写下威胁与候选；走完后再看反馈。':mode==='quiz'?'测验开始：请走出当前主线的下一步。不会自动揭晓答案。':mode==='free'?'自由探索已开启，双方都由你操作。':'跟练已开启，先思考，再根据需要查看提示。');render();});
+ document.querySelectorAll('.tabs [data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;tutor.setActive(mode==='teach');if(!['free','teach'].includes(mode)&&!onLine())game.reset();selected=null;hinted=false;feedback(mode==='teach'?'对弈教学已开启。先写下威胁与候选；走完后再看反馈。':mode==='quiz'?'测验开始：请走出当前主线的下一步。不会自动揭晓答案。':mode==='free'?'自由探索已开启，双方都由你操作。':'跟练已开启，先思考，再根据需要查看提示。');render();});
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(game.pgn());feedback('PGN 棋谱已复制。');}catch{feedback('浏览器未允许复制，请从棋谱面板读取着法。');}};
-$('#promotionChoices').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="升变为${names[p]}">${symbols.w[p]}</button>`).join('');
+$('#promotionChoices').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="升变为${names[p]}">${pieceSvg('w',p,'promotion-piece')}</button>`).join('');
 $('#promotionChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v={...pending,promotion:b.dataset.p};$('#promotion').close();pending=null;attempt(v);});$('#cancelPromotion').onclick=()=>{$('#promotion').close();pending=null;};
 if(mode==='teach')tutor.setActive(true);
 feedback(game.history().length?'已恢复上次棋局。继续观察局面，走出下一步。':'欢迎来到开局研习室。先选择棋子，虚线会显示它在当前局面的合法走向。');render();
