@@ -7,6 +7,8 @@ export class MoveAudio {
  setEnabled(value){
   this.enabled=!!value;this.sequence++;
   if(this.output)this.output.gain.value=this.enabled?0.16:0;
+  // Guarantee silence the instant the switch flips off, even if notes are mid-schedule.
+  try{if(!this.enabled&&this.context&&this.context.state==='running')this.context.suspend();}catch{}
   try{localStorage.setItem('chess-sound-enabled',String(this.enabled));}catch{}
  }
  async unlock(){
