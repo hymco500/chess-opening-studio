@@ -1,0 +1,45 @@
+/* Keep hints in the action row in quiz and exploration as well. */
+.board-heading-controls{flex-wrap:nowrap;gap:8px}
+.board-heading-controls #reset{min-height:44px;margin:0;padding:6px 10px;font-size:14px;white-space:nowrap}
+@media(max-width:599px){
+ .title-row{gap:6px}
+ .title-row h1{font-size:18px;white-space:nowrap}
+ .board-heading-controls{gap:6px}
+ .board-heading-controls .pill{font-size:12px;padding:4px 7px}
+ .board-heading-controls #reset{font-size:13px;padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .title-row{flex-wrap:nowrap}
+ .title-row h1{font-size:16px;white-space:nowrap}
+ .board-heading-controls{gap:6px}
+ .board-heading-controls #reset{font-size:12px;padding:6px}
+}
+body[data-mode="quiz"] .board-controls #hint,body[data-mode="free"] .board-controls #hint{grid-column:2;grid-row:1}
+body[data-mode="quiz"] .board-controls #undo,body[data-mode="free"] .board-controls #undo{grid-column:1;grid-row:1}
+/* Short portrait phones need clearance above the fixed bottom navigation. */
+@media(max-width:599px) and (max-height:740px) and (orientation:portrait){
+ .board-stage{display:grid;place-items:center}
+ .board-shell{width:min(100%,calc(100dvh - 350px))}
+}
+/* Tablet portrait: preserve room for controls below the board. */
+@media(min-width:600px) and (max-width:850px) and (orientation:portrait){
+ .board-stage{display:grid;place-items:center}
+ .board-shell{width:min(100%,62dvh,640px)}
+}
+/* Tablet landscape: size the board from the available height. */
+@media(min-width:851px) and (min-height:501px){
+ body[data-mode]>header{min-height:56px}
+ body[data-mode]>.app-status{min-height:18px}
+ body[data-mode]>main{margin-top:0}
+ body[data-mode] .board-stage{display:grid!important;place-items:center}
+ body[data-mode] .board-shell{width:min(100%,calc(100dvh - 300px))!important}
+ body[data-mode] .board-section{align-self:start}
+ body[data-mode] aside{align-self:start}
+ body[data-mode="teach"] .tutor-panel{order:0}
+ body[data-mode="teach"] .practice-settings{order:1;max-height:none;overflow:visible}
+}
+/* Phone landscape: retain usable touch targets with the full board. */
+@media(orientation:landscape) and (max-height:500px) and (min-width:600px){
+ .board-shell{width:min(100%,calc(100dvh - 165px))}
+ .tabs button,.board-move-actions button,.tutor-actions button{min-height:44px;height:auto}
+}

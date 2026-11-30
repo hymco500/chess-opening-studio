@@ -7,7 +7,7 @@ const names={k:'王',q:'后',r:'车',b:'象',n:'马',p:'兵'};
 const pieceSvg=(color,type,extraClass='')=>{const side=color==='w'?'white':'black';return `<svg class="piece ${side}${extraClass?` ${extraClass}`:''}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="./pieces.svg#${side}-${type}"></use></svg>`;};
 let opening=openings[0],mode='learn',selected=null,flipped=false,showPaths=true,hinted=false,pending=null;
 const sound=new MoveAudio();
-function renderSound(){const button=$('#soundToggle');button.textContent=sound.enabled?'音效：开':'音效：关';button.setAttribute?.('aria-pressed',String(sound.enabled));}
+function renderSound(){const button=$('#soundToggle');button.textContent=sound.enabled?'开':'关';button.setAttribute?.('aria-pressed',String(sound.enabled));}
 $('#soundToggle').onclick=()=>{sound.setEnabled(!sound.enabled);renderSound();if(sound.enabled)sound.play({san:'e4'});};
 document.addEventListener?.('pointerdown',()=>sound.unlock(),{passive:true});
 document.addEventListener?.('keydown',()=>sound.unlock());
@@ -36,7 +36,7 @@ function checkingTargets(){
 }
 function render(){
  if(document.body.dataset.mode!==mode){document.body.dataset.mode=mode;$('#practiceSettings').open=mode!=='teach'&&!globalThis.matchMedia?.('(max-width:850px)').matches;}
- $('#mobileReview').href=mode==='teach'?'#tutorPanel':'#practiceFeedback';$('#mobileReview').textContent=mode==='teach'?'查看分析':'查看提示';
+ $('#mobileReview').href=mode==='teach'?'#tutorPanel':'#practiceFeedback';$('#mobileReview').textContent=mode==='teach'?'分析':'提示';document.querySelector('h1').textContent={learn:'开局跟练',quiz:'开局测验',free:'自由探索',teach:'对弈教学'}[mode];document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('#opening').value=opening.id;$('#showPaths').checked=showPaths;
  $('#intro').textContent=opening.intro;$('#turn').textContent=status();
  const inCheck=game.isCheck();$('#turn').className=inCheck?'pill in-check':'pill';
@@ -50,10 +50,10 @@ function render(){
  $('#progressText').textContent=mode==='teach'?'教学对局':mode==='free'?'自由探索':onLine()&&hist.length===opening.moves.length?'主线已完成':'主线进度';
  $('#count').textContent=['free','teach'].includes(mode)?`${hist.length} 半回合`:`${Math.min(hist.length,opening.moves.length)} / ${opening.moves.length}`;
  $('#bar').style.width=['free','teach'].includes(mode)?'0':`${Math.min(hist.length/opening.moves.length,1)*100}%`;
- const hintParent=$(mode==='learn'?'#boardHintSlot':'#feedbackActions');
+ const hintParent=$('#boardHintSlot');
  if($('#hint').parentElement!==hintParent)hintParent.append?.($('#hint'));
  $('#next').hidden=mode!=='learn';$('#next').disabled=!expected()||game.isGameOver();$('#hint').disabled=game.isGameOver()||(mode==='teach'?tutor.busy:(!expected()&&mode!=='free'));$('#undo').disabled=!hist.length;
- $('#hint').textContent=mode==='teach'?'分步提示（先看要点）':mode==='free'?'查看当前布局要点':'给我提示';
+ $('#hint').textContent=mode==='teach'?'分步提示':mode==='free'?'局面要点':'给我提示';
  $('#history').innerHTML=hist.length?hist.map((m,i)=>`${i%2===0?`<span class="move-no">${Math.floor(i/2)+1}.</span>`:''}<span>${m.san}</span>`).join(''):'<span class="empty">走出第一步，棋谱会出现在这里。</span>';
  $('#history').scrollTop=$('#history').scrollHeight;
  $('#selectionNote').textContent=selected?`${selected} ${(game.get(selected).color==='w'?'白':'黑')+names[game.get(selected).type]}：${game.moves({square:selected,verbose:true}).length} 个合法着法。点击目标格走子。`:'点击当前行棋方的棋子，查看合法走向；再点击目标格走子。';tutor.render();save();
@@ -74,7 +74,7 @@ $('#undo').onclick=()=>{tutor.invalidate();game.undo();selected=null;hinted=fals
 $('#reset').onclick=()=>{tutor.invalidate();game.reset();selected=null;hinted=false;feedback('新一轮练习开始。先判断中心与出子方向，再走第一步。');render();};
 $('#flip').onclick=()=>{flipped=!flipped;render();};$('#showPaths').onchange=e=>{showPaths=e.target.checked;render();};
 $('#opening').onchange=e=>{tutor.invalidate();opening=openings.find(o=>o.id===e.target.value);game.reset();selected=null;hinted=false;feedback('已切换开局，从初始局面开始。请先尝试第一步。');render();};
- document.querySelectorAll('.tabs [data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;tutor.setActive(mode==='teach');if(!['free','teach'].includes(mode)&&!onLine())game.reset();selected=null;hinted=false;feedback(mode==='teach'?'对弈教学已开启。先写下威胁与候选；走完后再看反馈。':mode==='quiz'?'测验开始：请走出当前主线的下一步。不会自动揭晓答案。':mode==='free'?'自由探索已开启，双方都由你操作。':'跟练已开启，先思考，再根据需要查看提示。');render();});
+ document.querySelectorAll('.tabs [data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;tutor.setActive(mode==='teach');if(!['free','teach'].includes(mode)&&!onLine())game.reset();selected=null;hinted=false;feedback(mode==='teach'?'对弈教学已开启。先判断威胁与候选；走完后再看反馈。':mode==='quiz'?'测验开始：请走出当前主线的下一步。不会自动揭晓答案。':mode==='free'?'自由探索已开启，双方都由你操作。':'跟练已开启，先思考，再根据需要查看提示。');render();});
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(game.pgn());feedback('PGN 棋谱已复制。');}catch{feedback('浏览器未允许复制，请从棋谱面板读取着法。');}};
 $('#promotionChoices').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="升变为${names[p]}">${pieceSvg('w',p,'promotion-piece')}</button>`).join('');
 $('#promotionChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v={...pending,promotion:b.dataset.p};$('#promotion').close();pending=null;attempt(v);});$('#cancelPromotion').onclick=()=>{$('#promotion').close();pending=null;};

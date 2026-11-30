@@ -1,0 +1,30 @@
+/* Three compact rows: appearance, game, opening. */
+.settings-body{padding-top:12px}
+.settings-row{display:grid;gap:8px;align-items:end;margin-bottom:14px}
+.appearance-settings{grid-template-columns:repeat(4,minmax(0,1fr))}
+.setting-field{display:grid;gap:6px;min-width:0}
+.setting-label,.match-settings label{font-size:13px;line-height:1.4;color:var(--muted);white-space:nowrap}
+.appearance-settings :is(button,select,.hint-toggle){width:100%;min-width:0;min-height:44px;margin:0;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px}
+.appearance-settings button{padding:6px}
+.appearance-settings select{padding:6px 22px 6px 8px;background-position:right 8px center}
+.appearance-settings .hint-toggle{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px;background:#fff;color:var(--ink)}
+.appearance-settings .hint-toggle input{width:16px;height:16px;margin:0;flex:0 0 auto;accent-color:var(--accent)}
+.match-settings{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:12px;border-top:1px solid var(--line)}
+#tutorSettings,.match-settings .tutor-selects{display:contents}
+.match-settings label{display:grid;gap:6px;min-width:0}
+.match-settings label select{width:100%;min-width:0;min-height:44px;margin:0;padding:6px 26px 6px 10px;font-size:14px}
+.match-settings .level-field{grid-column:1;grid-row:1}
+.match-settings #reset{grid-column:2;grid-row:1;min-height:44px;width:100%;margin:0;padding:6px;font-size:14px;white-space:nowrap}
+.match-settings .side-field{grid-column:2;grid-row:1}
+.settings-body .opening-settings{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin:0 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+.opening-settings label{font-size:14px;white-space:nowrap;margin:0}
+.opening-settings select{min-width:0;min-height:44px;font-size:14px;padding-top:8px;padding-bottom:8px}
+.settings-notation{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.settings-notation>summary{min-height:44px;align-content:center}
+.settings-notation .panel-heading{margin:6px 0}
+.settings-body>details.panel{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin-top:8px;padding:10px 0 0}
+.settings-body>details.panel>summary{min-height:44px;align-content:center}
+.theme-note{position:absolute;width:1px;height:1px;padding:0;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+html[data-theme="wood"] .appearance-settings select{background-position:right 8px center}
+html[data-theme="wood"] .appearance-settings .hint-toggle{background:#352c23;color:var(--ink)}
+@media(max-width:380px){.settings-row{gap:6px}.setting-label,.match-settings label{font-size:12px}.appearance-settings :is(button,select,.hint-toggle){font-size:13px}.appearance-settings .hint-toggle{gap:3px}.appearance-settings select{padding-left:6px}.match-settings label select{padding-left:8px}.opening-settings{gap:8px!important}}

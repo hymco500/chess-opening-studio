@@ -32,7 +32,7 @@ export class Tutor {
  constructor({getGame,onChange,onMove=()=>{},say}){
   this.getGame=getGame;this.onChange=onChange;this.onMove=onMove;this.say=say;this.active=false;this.busy=false;this.version=0;this.current=null;this.review=null;this.hintMove=null;this.hintStep=0;this.side='w';this.level=2;
   this.$=s=>document.querySelector(s);
-  try{const p=JSON.parse(localStorage.getItem('chess-tutor-prefs'));if(['w','b','both'].includes(p?.side))this.side=p.side;if([2,8,15].includes(p?.level))this.level=p.level;}catch{}
+  try{const p=JSON.parse(localStorage.getItem('chess-tutor-prefs'));if(['w','b'].includes(p?.side))this.side=p.side;if([2,8,15].includes(p?.level))this.level=p.level;}catch{}
   // Older saved preferences use the beginner level by default.
   if(![2,8,15].includes(this.level))this.level=2;
   this.engine=new StockfishClient({onStatus:text=>{this.$('#engineStatus').textContent=text;}});
@@ -43,16 +43,14 @@ export class Tutor {
  }
  persist(){try{localStorage.setItem('chess-tutor-prefs',JSON.stringify({side:this.side,level:this.level}));}catch{}}
  isHumanTurn(){return this.side==='both'||this.getGame().turn()===this.side;}
- invalidate(){this.version++;this.engine.cancel();this.busy=false;this.current=null;this.review=null;this.hintMove=null;this.hintStep=0;this.$('#tutorThought').value='';this.$('#tutorFacts').replaceChildren();this.$('#tutorResult').replaceChildren();this.$('#tutorCandidates').replaceChildren();}
+ invalidate(){this.version++;this.engine.cancel();this.busy=false;this.current=null;this.review=null;this.hintMove=null;this.hintStep=0;this.$('#tutorFacts').replaceChildren();this.$('#tutorResult').replaceChildren();this.$('#tutorCandidates').replaceChildren();}
  setActive(value){this.invalidate();this.active=value;if(value)this.engine.start().catch(e=>{if(this.active)this.error(e);});}
- render(){this.$('#tutorControls').hidden=!this.active;this.$('#tutorSettings').hidden=!this.active;this.$('#tutorPanel').hidden=!this.active;this.$('#tutorReply').hidden=!this.active||this.side==='both';if(!this.active)return;
+ render(){this.$('#tutorSettings').hidden=false;this.$('#tutorPanel').hidden=!this.active;this.$('#tutorReply').hidden=!this.active||this.side==='both';if(!this.active)return;
  const game=this.getGame();this.$('#tutorReply').disabled=this.busy||this.isHumanTurn()||game.isGameOver();this.$('#tutorReveal').disabled=this.busy;this.$('#tutorThreats').disabled=this.busy;
- this.$('#tutorPhase').textContent=this.busy?'正在本机计算…':game.isGameOver()?'本局已结束':this.isHumanTurn()?'先思考，再落子':'先看走后反馈，再点「电脑应手」';
- this.$('#tutorThought').disabled=this.busy||!this.isHumanTurn()||game.isGameOver();
  }
  list(id,texts){const ul=this.$(id);ul.replaceChildren(...texts.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));if(id==='#tutorResult'||id==='#tutorCandidates')this.$('.tutor-analysis').scrollTop=0;}
  focusAnalysis(id){this.$('.tutor-analysis').scrollTop=Math.max(0,this.$(id).offsetTop-36);}
- showFacts(){this.list('#tutorFacts',positionFacts(this.getGame()));this.focusAnalysis('#tutorFacts');this.say('先查看局面要点，再写下你认为的威胁与候选着法。这里尚未揭晓引擎推荐。');}
+ showFacts(){this.list('#tutorFacts',positionFacts(this.getGame()));this.focusAnalysis('#tutorFacts');this.say('先查看局面要点，判断威胁与候选着法。这里尚未揭晓引擎推荐。');}
  error(e){if(e.name==='AbortError')return;this.say(e.message+'。可切换「双方手动」继续练习，已有棋谱不会丢失。');this.$('#engineStatus').textContent='引擎暂不可用 · 可重试';}
  snapshot(){return {fen:this.getGame().fen(),moves:this.getGame().history({verbose:true}).map(m=>m.lan),turn:this.getGame().turn()};}
  async analyse(snapshot){if(this.current?.fen===snapshot.fen)return this.current.result;const result=await this.engine.analyse({moves:snapshot.moves});this.current={fen:snapshot.fen,result};return result;}
@@ -62,21 +60,20 @@ export class Tutor {
  try{if(this.getGame().isGameOver()){this.showFacts();return;}const result=await this.analyse(s);if(version!==this.version)return;this.candidates(s,result);this.focusAnalysis('#tutorCandidates');this.hintMove=result.lines[0]?.pv[0]||null;this.say('已揭晓当前局面的候选着法。先比较它们的目的，再决定自己的选择。');}
  catch(e){if(version===this.version)this.error(e);}finally{if(version===this.version){this.busy=false;this.onChange();}}}
  async play(input){if(!this.active||this.busy||!this.isHumanTurn())return;const game=this.getGame(),before=this.snapshot(),probe=new Chess(before.fen);let move;try{move=probe.move(input);}catch{return;}
- const thought=this.$('#tutorThought').value.trim(),version=++this.version;this.engine.cancel();this.hintMove=null;this.current=null;this.review=null;this.hintStep=0;this.busy=true;
+ const version=++this.version;this.engine.cancel();this.hintMove=null;this.current=null;this.review=null;this.hintStep=0;this.busy=true;
  // Commit the learner's choice immediately; reveal analysis only after they have answered.
- const played=game.move(input);this.onMove(played);this.$('#tutorThought').value='';this.$('#tutorCandidates').replaceChildren();this.list('#tutorFacts',positionFacts(game));this.say(`你已走 ${move.san}。正在比较这步棋与其他候选…`);this.onChange();
+ const played=game.move(input);this.onMove(played);this.$('#tutorCandidates').replaceChildren();this.list('#tutorFacts',positionFacts(game));this.say(`你已走 ${move.san}。正在比较这步棋与其他候选…`);this.onChange();
  try{
   const best=await this.engine.analyse({moves:before.moves});if(version!==this.version)return;
   const played=best.lines.find(line=>line.pv[0]===move.lan)|| (await this.engine.analyse({moves:before.moves,multiPV:1,searchMove:move.lan,time:900})).lines[0];if(version!==this.version)return;
   const verdict=lossVerdict(best.lines[0]?.score,played?.score);
   const chosenBest=best.lines[0]?.pv[0]===move.lan;
   const report=[`${move.san}：${chosenBest?'本次引擎首选':verdict.label}。`,verdict.detail,`你的选择：${scoreText(played?.score,before.turn)}；推荐选择：${scoreText(best.lines[0]?.score,before.turn)}。`,explainMove(before.fen,move.lan)];
-  if(thought)report.unshift('你落子前的判断：'+thought);
   this.list('#tutorResult',report);this.candidates(before,best);this.review={before,move:move.san};this.say(game.isGameOver()?'本局已结束。可以查看走后反馈，或悔棋重新练习。':'走后分析已完成。候选变化针对你刚才落子前的局面；当前棋盘已更新。');
  }catch(e){if(version===this.version)this.error(e);}finally{if(version===this.version){this.busy=false;this.onChange();}}}
  async reply(){if(!this.active||this.busy||this.isHumanTurn()||this.getGame().isGameOver())return;const version=++this.version,s=this.snapshot();this.engine.cancel();this.busy=true;this.hintMove=null;this.current=null;this.onChange();
  try{const result=await this.engine.analyse({moves:s.moves,multiPV:1,skill:this.level,time:600,depth:12});if(version!==this.version)return;
  const game=this.getGame(),move=game.move(fromUci(result.bestmove));this.onMove(move);this.current=null;this.review=null;this.hintStep=0;this.$('#tutorResult').replaceChildren();this.$('#tutorCandidates').replaceChildren();this.$('#tutorFacts').replaceChildren();
- this.say(`电脑走了 ${move.san}。${game.isGameOver()?'本局已结束。':'先判断它的威胁，再写下你的候选着法。'}`);
+ this.say(`电脑走了 ${move.san}。${game.isGameOver()?'本局已结束。':'先判断它的威胁，再考虑你的候选着法。'}`);
  }catch(e){if(version===this.version)this.error(e);}finally{if(version===this.version){this.busy=false;this.onChange();}}}
 }

@@ -34,7 +34,7 @@ const result={bestmove:'e2e4',lines:[{rank:1,depth:8,score:{type:'cp',value:30},
 tutor.engine={start:async()=>{},cancel(){},analyse:async()=>result};tutor.setActive(true);
 await tutor.hint();assert.equal(nodes.get('#tutorCandidates').children.length,0,'First hint must not reveal candidates');
 await tutor.play({from:'e2',to:'e4'});assert.equal(game.history().length,1);assert(nodes.get('#tutorResult').children.length>0);assert.equal(tutor.isHumanTurn(),false);
-let finish;tutor.side='both';tutor.engine.analyse=()=>new Promise(resolve=>finish=resolve);
+let finish;tutor.side='b';tutor.engine.analyse=()=>new Promise(resolve=>finish=resolve);
 const pending=tutor.play({from:'e7',to:'e5'});assert.equal(game.history().length,2);tutor.invalidate();game.undo();finish(result);await pending;
 assert.equal(game.history().length,1);assert.equal(nodes.get('#tutorResult').children.length,0,'Old analysis must not update reset UI');assert.equal(tutor.busy,false);
 console.log('通过：评分方向、将死分类、候选记谱、分步提示、走后反馈、取消计算及过期结果隔离。');

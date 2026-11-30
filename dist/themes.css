@@ -1,0 +1,48 @@
+.theme-settings{margin-bottom:20px}.theme-settings label{display:block;margin-bottom:8px;font-size:16px;font-weight:650}.theme-settings select{font-size:16px;min-height:44px}.theme-note{font-size:13px!important;line-height:1.5;color:var(--muted);margin:8px 0 0}
+/* Warm wood uses a quiet, low-luminance palette for evening practice. */
+html[data-theme="wood"]{color-scheme:dark;--page:#1e1915;--ink:#e9dfd0;--muted:#c3b49e;--accent:#d1b182;--line:#665340;--piece-dark:#17110d;--piece-outline:#090706;--piece-dark-stroke:1.4;--piece-white:#e5d7bc;--piece-white-outline:#33261c;--piece-detail:#8a7255}
+html[data-theme="wood"] body{background:var(--page);color:var(--ink)}
+html[data-theme="wood"] header,html[data-theme="wood"] .panel,html[data-theme="wood"] dialog{background:#2b241e;border-color:var(--line);color:var(--ink)}
+html[data-theme="wood"] .brand{color:var(--ink)}
+html[data-theme="wood"] .brand-pawn{--piece-dark:#d7bd95;--piece-outline:#bda582}
+html[data-theme="wood"] button,html[data-theme="wood"] select,html[data-theme="wood"] textarea,html[data-theme="wood"] .board-heading-controls .hint-toggle{background:#352c23;border-color:var(--line);color:var(--ink)}
+html[data-theme="wood"] button:hover,html[data-theme="wood"] .board-heading-controls .hint-toggle:hover{background:#493a2c}
+html[data-theme="wood"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d7bd95' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
+html[data-theme="wood"] .board-shell{border-color:#493827;box-shadow:0 5px 16px #0003}
+html[data-theme="wood"] .square.light,html[data-theme="wood"] .square.light:hover{background:#a18c70}
+html[data-theme="wood"] .square.dark,html[data-theme="wood"] .square.dark:hover{background:#63503d}
+html[data-theme="wood"] .square.light .coord{background:#a18c70;color:#211912}
+html[data-theme="wood"] .square.dark .coord{background:#493827;color:#e9dfd0}
+html[data-theme="wood"] .square.king-in-check,html[data-theme="wood"] .square.king-in-check:hover{background:#a75b50;background-image:radial-gradient(ellipse at center,#c17b6d 12%,#9c5048 65%,#7f302a 100%)}
+html[data-theme="wood"] .square.king-in-check .coord{background:#ffe6df;color:#861f1f}
+html[data-theme="wood"] .pill{background:#3c3024;border-color:#806647;color:#e1c59e}
+html[data-theme="wood"] .pill.in-check{background:#582c27;border-color:#d58d7e;color:#ffdbd1}
+html[data-theme="wood"] .tabs{background:#2b241e}
+html[data-theme="wood"] .tabs button{background:transparent;color:var(--muted)}
+html[data-theme="wood"] .tabs button.active{background:#59432e;color:#f3e0c1}
+html[data-theme="wood"] .primary,html[data-theme="wood"] .board-move-actions button.primary:not(:disabled){background:#c7a370;border-color:#c7a370;color:#211a13}
+html[data-theme="wood"] .primary:hover{background:#d7b585;color:#211a13}
+html[data-theme="wood"] .board-controls #hint{background:#463624;border-color:#a08057;color:#f3e0c1}
+html[data-theme="wood"] .board-move-actions button:disabled{background:#302923;border-color:#5b4a38;color:#bcae9b;opacity:.65}
+html[data-theme="wood"] .coach{background:#352a1e!important;border-left-color:#c7a370}
+html[data-theme="wood"] .coach-label{color:#dfbf8b}
+html[data-theme="wood"] .coach p{color:var(--ink)}
+html[data-theme="wood"] .mode-info{background:#352c23;border-left-color:#9a7b54;color:var(--muted)}
+html[data-theme="wood"] #count{background:#493827;color:#ead3b0}
+html[data-theme="wood"] .track{background:#493827}
+html[data-theme="wood"] #bar{background:#c7a370}
+html[data-theme="wood"] .history span{background:#352c23;color:var(--ink)}
+html[data-theme="wood"] .history .move-no{background:none;color:var(--muted)}
+html[data-theme="wood"] .mobile-nav{background:#251f19;border-top-color:var(--line)}
+html[data-theme="wood"] .mobile-nav a,html[data-theme="wood"] .mobile-nav a:nth-child(2){background:transparent;color:var(--muted)}
+html[data-theme="wood"] .mobile-nav a.is-current{background:#493827;color:#ead3b0}
+html[data-theme="wood"] .line{border-top-color:#e6d0ac}
+html[data-theme="wood"] #paths [stroke="#16553e"]{stroke:#e6d0ac}
+html[data-theme="wood"] #paths [fill="#16553e"]{fill:#e6d0ac}
+html[data-theme="wood"] .square.checking-target:before{border-color:#d7a7ff;background:#a876e222}
+html[data-theme="wood"] .check-mark{border-color:#d7a7ff;background:#a876e222}
+html[data-theme="wood"] .dot{border-color:#e5a08b}
+html[data-theme="wood"] #paths [stroke="#b6553c"]{stroke:#ffb69e}
+html[data-theme="wood"] .tutor-panel a,html[data-theme="wood"] #installHelp a{color:#e1c59e}
+html[data-theme="wood"] :is(button,select,summary,textarea,a):focus-visible{outline-color:#e2bf83}
+html[data-theme="wood"] dialog::backdrop{background:#100d0bb3}

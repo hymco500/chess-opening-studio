@@ -1,0 +1,35 @@
+const q=s=>document.querySelector(s);
+q('.board-section').insertBefore(q('.tabs'),q('.board-stage'));
+const settingsBody=q('.settings-body');
+const appearanceRow=document.createElement('div');appearanceRow.className='settings-row appearance-settings';appearanceRow.setAttribute('role','group');appearanceRow.setAttribute('aria-label','外观与提示');
+function field(title,control){const box=document.createElement('div');box.className='setting-field';const caption=document.createElement('span');caption.className='setting-label';caption.textContent=title;box.append(caption,control);return box;}
+const themeSelect=document.createElement('select');themeSelect.id='pageTheme';
+themeSelect.setAttribute('aria-label','配色');
+themeSelect.add(new Option('绿色','green'));themeSelect.add(new Option('木色','wood'));
+themeSelect.value=document.documentElement.dataset.theme==='wood'?'wood':'green';
+const themeNote=document.createElement('p');themeNote.className='theme-note';themeNote.setAttribute('role','status');
+themeSelect.onchange=()=>{document.documentElement.dataset.theme=themeSelect.value;try{localStorage.setItem('opening-studio-theme',themeSelect.value);themeNote.textContent='已切换为'+themeSelect.selectedOptions[0].textContent+'。';}catch{themeNote.textContent='配色已切换；当前浏览器无法保存偏好。';}};
+const pathToggle=q('.hint-toggle'),pathInput=q('#showPaths');pathInput.setAttribute('aria-label','虚线提示');pathToggle.replaceChildren(pathInput,document.createTextNode('显示'));
+q('#flip').textContent='反转';q('#flip').setAttribute('aria-label','反转棋盘');
+appearanceRow.append(field('配色',themeSelect),field('音效',q('#soundToggle')),field('虚线提示',pathToggle),field('反转棋盘',q('#flip')));
+settingsBody.prepend(appearanceRow);
+const matchRow=document.createElement('div');matchRow.className='settings-row match-settings';matchRow.setAttribute('role','group');matchRow.setAttribute('aria-label','对局设置');
+q('#tutorSettings').hidden=false;matchRow.append(q('#tutorSettings'));
+q('#turn').after(q('#reset'));
+settingsBody.append(matchRow);
+const sideLabel=q('#tutorSide').closest('label'),levelLabel=q('#tutorLevel').closest('label');sideLabel.classList.add('side-field');levelLabel.classList.add('level-field');
+q('.tutor-selects').prepend(levelLabel);
+const openingRow=document.createElement('div');openingRow.className='opening-settings';openingRow.append(q('label[for="opening"]'),q('#opening'));
+settingsBody.querySelector('.eyebrow').remove();
+const rules=settingsBody.querySelector('details');rules.prepend(q('#intro'));rules.querySelector('summary').textContent='开局说明与练习规则';
+const notation=q('.notation-panel'),notationDetails=document.createElement('details');notationDetails.className='settings-notation';const notationSummary=document.createElement('summary');notationSummary.textContent='本局棋谱';notationDetails.append(notationSummary);notation.querySelector('h2').remove();while(notation.firstChild)notationDetails.append(notation.firstChild);notation.replaceWith(notationDetails);
+settingsBody.prepend(appearanceRow,matchRow,openingRow,themeNote);
+q('#practiceSettings>summary').textContent='练习设置';
+const settings=document.createElement('button');settings.textContent='设置';settings.className='header-settings';
+settings.onclick=()=>{q('#practiceSettings').open=true;q('#practiceSettings').scrollIntoView({block:'start'});q('#practiceSettings').focus();};
+q('header').append(settings);
+q('#install').textContent='安装';
+q('.header-note').textContent='从走法，到想法。';
+q('#selectionNote').textContent='选择棋子，查看合法走法。';
+function navState(){const hash=location.hash;document.querySelectorAll('.mobile-nav a').forEach(a=>{const current=hash?a.hash===hash:a.hash==='#boardArea';a.classList.toggle('is-current',current);if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+window.addEventListener('hashchange',navState);navState();

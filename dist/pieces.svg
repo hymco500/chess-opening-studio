@@ -1,81 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="color-scheme:only light">
   <symbol id="white-k" viewBox="0 0 100 100">
-    <g fill="#f6f0e2" stroke="#263e32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-white,#f6f0e2)" stroke="var(--piece-white-outline,#263e32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M44 8h12v10h10v8H56v11c14 4 23 17 24 33h8v8H12v-8h8c1-16 10-29 24-33V26H34v-8h10z"/>
       <path d="M22 70h56M29 57h42" fill="none" stroke-width="2.5"/>
     </g>
   </symbol>
   <symbol id="black-k" viewBox="0 0 100 100">
-    <g fill="#183529" stroke="#10271d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-dark,#183529)" stroke="var(--piece-outline,#10271d)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <path d="M44 8h12v10h10v8H56v11c14 4 23 17 24 33h8v8H12v-8h8c1-16 10-29 24-33V26H34v-8h10z"/>
-      <path d="M22 70h56M29 57h42" fill="none" stroke-width="2.5"/>
+      <path d="M22 70h56M29 57h42" fill="none" stroke-width="var(--piece-dark-stroke,2.5)"/>
     </g>
   </symbol>
   <symbol id="white-q" viewBox="0 0 100 100">
-    <g fill="#f6f0e2" stroke="#263e32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-white,#f6f0e2)" stroke="var(--piece-white-outline,#263e32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 27 30 37 39 18l11 17 11-17 9 19 12-10-7 26H25zM28 57h44l7 16H21zM16 78h68v8H16z"/>
       <circle cx="18" cy="25" r="4"/><circle cx="39" cy="17" r="4"/><circle cx="50" cy="33" r="4"/><circle cx="61" cy="17" r="4"/><circle cx="82" cy="25" r="4"/>
     </g>
   </symbol>
   <symbol id="black-q" viewBox="0 0 100 100">
-    <g fill="#183529" stroke="#10271d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-dark,#183529)" stroke="var(--piece-outline,#10271d)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 27 30 37 39 18l11 17 11-17 9 19 12-10-7 26H25zM28 57h44l7 16H21zM16 78h68v8H16z"/>
       <circle cx="18" cy="25" r="4"/><circle cx="39" cy="17" r="4"/><circle cx="50" cy="33" r="4"/><circle cx="61" cy="17" r="4"/><circle cx="82" cy="25" r="4"/>
     </g>
   </symbol>
   <symbol id="white-r" viewBox="0 0 100 100">
-    <g fill="#f6f0e2" stroke="#263e32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-white,#f6f0e2)" stroke="var(--piece-white-outline,#263e32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 16h15v13h9V16h10v13h9V16h15v22H21zM25 43h50l5 29H20zM14 78h72v8H14z"/>
       <path d="M29 53h42M26 66h48" fill="none" stroke-width="2.5"/>
     </g>
   </symbol>
   <symbol id="black-r" viewBox="0 0 100 100">
-    <g fill="#183529" stroke="#10271d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-dark,#183529)" stroke="var(--piece-outline,#10271d)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 16h15v13h9V16h10v13h9V16h15v22H21zM25 43h50l5 29H20zM14 78h72v8H14z"/>
       <path d="M29 53h42M26 66h48" fill="none" stroke-width="2"/>
     </g>
   </symbol>
   <symbol id="white-b" viewBox="0 0 100 100">
-    <g fill="#f6f0e2" stroke="#263e32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-white,#f6f0e2)" stroke="var(--piece-white-outline,#263e32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M50 11C38 22 29 33 29 44c0 8 5 13 11 17l-8 11h36l-8-11c6-4 11-9 11-17C71 33 62 22 50 11zM19 78h62v8H19z"/>
       <path d="m41 25 18 25" fill="none" stroke-width="3"/>
     </g>
   </symbol>
   <symbol id="black-b" viewBox="0 0 100 100">
-    <g fill="#183529" stroke="#10271d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-dark,#183529)" stroke="var(--piece-outline,#10271d)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <path d="M50 11C38 22 29 33 29 44c0 8 5 13 11 17l-8 11h36l-8-11c6-4 11-9 11-17C71 33 62 22 50 11zM19 78h62v8H19z"/>
       <path d="m41 25 18 25" fill="none" stroke-width="2"/>
     </g>
   </symbol>
   <symbol id="white-n" viewBox="0 0 100 100">
-    <g fill="#f6f0e2" stroke="#263e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-white,#f6f0e2)" stroke="var(--piece-white-outline,#263e32)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M24 79c1-12 7-23 18-34l-10 5-9-2-8-9 14-14 9-5 3-12 9 9 10-6 1 14c15 9 20 25 19 43l-1 11z"/>
       <path d="M24 79h55l5 7H19zM17 86h69v6H17z"/>
     </g>
-    <g fill="none" stroke="#263e32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="var(--piece-white-outline,#263e32)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M58 29c10 8 14 22 13 37M43 44c9-1 15-7 16-13M23 40l5 2"/>
     </g>
-    <path d="M39 29l6-2-2 5z" fill="#263e32"/>
+    <path d="M39 29l6-2-2 5z" fill="var(--piece-white-outline,#263e32)"/>
   </symbol>
   <symbol id="black-n" viewBox="0 0 100 100">
-    <g fill="#183529" stroke="#10271d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-dark,#183529)" stroke="var(--piece-outline,#10271d)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <path d="M24 79c1-12 7-23 18-34l-10 5-9-2-8-9 14-14 9-5 3-12 9 9 10-6 1 14c15 9 20 25 19 43l-1 11z"/>
       <path d="M24 79h55l5 7H19zM17 86h69v6H17z"/>
     </g>
-    <g fill="none" stroke="#b8c9ad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="var(--piece-detail,#b8c9ad)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <path d="M58 29c10 8 14 22 13 37M43 44c9-1 15-7 16-13M23 40l5 2"/>
     </g>
-    <path d="M39 29l6-2-2 5z" fill="#b8c9ad"/>
+    <path d="M39 29l6-2-2 5z" fill="var(--piece-detail,#b8c9ad)"/>
   </symbol>
   <symbol id="white-p" viewBox="0 0 100 100">
-    <g fill="#f6f0e2" stroke="#263e32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-white,#f6f0e2)" stroke="var(--piece-white-outline,#263e32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="50" cy="25" r="12"/>
       <path d="M42 40h16l4 13 13 20H25l13-20zM19 78h62v8H19z"/>
       <path d="M34 61h32" fill="none" stroke-width="2.5"/>
     </g>
   </symbol>
   <symbol id="black-p" viewBox="0 0 100 100">
-    <g fill="#183529" stroke="#10271d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="var(--piece-dark,#183529)" stroke="var(--piece-outline,#10271d)" stroke-width="var(--piece-dark-stroke,2.5)" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="50" cy="25" r="12"/>
       <path d="M42 40h16l4 13 13 20H25l13-20zM19 78h62v8H19z"/>
       <path d="M34 61h32" fill="none" stroke-width="2"/>

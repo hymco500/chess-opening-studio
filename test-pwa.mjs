@@ -55,7 +55,7 @@ const onlineCalls=h.calls;assert.equal((await request(h,'app.js')).status,200);a
 const engineCalls=h.calls;assert.equal((await request(h,'vendor/stockfish/stockfish-17.1-lite-single-03e3232.wasm')).status,200);assert.equal(h.calls,engineCalls,'The fixed-version engine should use the cache');
 const calls=h.calls;h.setOffline(true);
 const page=await request(h,'?from=homescreen',{navigate:true});assert((await page.text()).includes('id="board"'));
-for(const path of ['app.js','audio.js','pieces.svg','install.js','openings.js','vendor/chess.js','style.css','icons/apple-touch-icon.png','manifest.webmanifest','engine.js','teaching.js','vendor/stockfish/stockfish-17.1-lite-single-03e3232.js','vendor/stockfish/stockfish-17.1-lite-single-03e3232.wasm'])assert.equal((await request(h,path)).status,200);
+for(const path of ['app.js','audio.js','pieces.svg','install.js','openings.js','vendor/chess.js','style.css','redesign.css','themes.css','settings.css','responsive.css','layout.js','icons/apple-touch-icon.png','manifest.webmanifest','engine.js','teaching.js','vendor/stockfish/stockfish-17.1-lite-single-03e3232.js','vendor/stockfish/stockfish-17.1-lite-single-03e3232.wasm'])assert.equal((await request(h,path)).status,200);
 assert(h.calls>calls,'Mutable assets try the network before falling back to offline cache');
 assert.equal(await request(h,'https://another.example/app.js'),undefined);
 assert.equal(await request(h,'app.js',{method:'POST'}),undefined);
